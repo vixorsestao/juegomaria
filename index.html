@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5ead7">
+  <title>Una pequeña sorpresa para ti</title>
+  <style>
+    :root {
+      --paper: #fbf3e5;
+      --ink: #513b2b;
+      --muted: #8b735f;
+      --rose: #a94d5b;
+      --rose-light: #f3dce0;
+      --gold: #c39b59;
+      --line: #e5d4bb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 22px 12px 36px;
+      display: grid; place-items: center;
+      color: var(--ink); font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(ellipse at top, rgba(255,255,255,.7), transparent 65%), #e9dcc6;
+    }
+    .page {
+      width: min(100%, 650px); margin: auto; padding: clamp(24px, 6vw, 46px);
+      background: var(--paper); border: 1px solid #d6bd97; border-radius: 5px;
+      box-shadow: 0 12px 34px rgba(70, 47, 27, .15); position: relative; text-align: center;
+    }
+    .page:before { content: ""; position: absolute; inset: 8px; border: 1px solid #e8d8bd; pointer-events: none; }
+    header, main, footer { position: relative; }
+    .ornament { color: var(--gold); letter-spacing: .3em; font-size: 19px; }
+    .eyebrow { color: var(--rose); letter-spacing: .16em; font-size: 12px; margin: 20px 0 10px; }
+    h1 { font-size: clamp(28px, 7vw, 42px); font-weight: normal; line-height: 1.15; margin: 10px 0 14px; }
+    .message { max-width: 470px; margin: 0 auto; font-size: clamp(17px, 4.5vw, 20px); line-height: 1.65; }
+    .small { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 22px; }
+    .divider { color: var(--gold); margin: 24px 0; letter-spacing: .35em; }
+    .access {
+      display: inline-block; margin: 26px auto 4px; padding: 14px 28px;
+      border: 1px solid #8e3f4b; border-radius: 99px; background: var(--rose);
+      color: #fffaf3; text-decoration: none; font: bold 15px Arial, sans-serif;
+      box-shadow: 0 4px 10px rgba(81, 59, 43, .14); transition: transform .18s, filter .18s;
+    }
+    .access:active { transform: scale(.98); }
+    .access:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header>
+      <div class="ornament">❦</div>
+      <div class="eyebrow">UNA PEQUEÑA SORPRESA PARA TI</div>
+      <h1 id="title">Eeeeeh, ansias 😂</h1>
+    </header>
+    <main>
+      <section id="waiting">
+        <p class="message">Eres una ansias 😂. ¡Espérate a la hora de tu cumpleaños! Las sorpresitas no se pueden abrir antes de tiempo… paciencia, preciosaaaaa 🙈</p>
+        <div class="divider">✧ ❦ ✧</div>
+        <p class="small">Vuelve cuando llegue el momento. Esta puertecita todavía está cerrada.</p>
+      </section>
+      <section id="unlocked" hidden>
+        <p class="message">¡¡¡FELIZ CUMPLEAÑOS, PRECIOSAAAA!!! 🥳❤️<br><br>Ahora sí, ya puedes abrir tu sorpresita. Espero que te guste y que disfrutes de lo que he preparado para ti. 🙈</p>
+        <div class="divider">✧ ❦ ✧</div>
+        <a class="access" href="#" id="openGift">Abrir mi regalo</a>
+      </section>
+    </main>
+    <footer><p class="small">Hecho con amor, de mi para ti.</p></footer>
+  </article>
+  <script>
+    (function () {
+      // Se desbloquea el 4 de diciembre de 2026 a las 00:00, hora peninsular española.
+      const zone = 'Europe/Madrid';
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+      }).formatToParts(new Date());
+      const values = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const localStamp = `${values.year}-${values.month}-${values.day}T${values.hour}:${values.minute}:${values.second}`;
+      const unlocked = localStamp >= '2026-12-04T00:00:00';
+      document.getElementById('waiting').hidden = unlocked;
+      document.getElementById('unlocked').hidden = !unlocked;
+      document.getElementById('title').textContent = unlocked ? '¡¡¡FELIZ CUMPLEAÑOS!!! 🥳' : 'Eeeeeh, ansias 😂';
+
+      // Solicita la contraseña antes de abrir la página del cumpleaños.
+      document.getElementById('openGift').addEventListener('click', function (event) {
+        event.preventDefault();
+        const password = window.prompt('Introduce la contraseña para abrir tu regalo:');
+        if (password === 'cacahuete*') {
+          window.location.href = 'cumple.html';
+        } else if (password === 'estiércol') {
+          window.location.href = 'polla.html';
+        } else if (password !== null) {
+          window.alert('Contraseña incorrecta. ¡Prueba otra vez! 🙈');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
